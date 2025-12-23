@@ -1,8 +1,7 @@
 FROM ubuntu:25.10
-MAINTAINER Kok How, Teh <funcoolgeeek@gmail.com>
+LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt update -y --fix-missing
-RUN apt upgrade -y
 RUN apt install -y software-properties-common apt-transport-https python3 curl sudo gnupg mysql-client postgresql-client dnsutils wget git unzip
 RUN curl -sL -o /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
 RUN unzip /tmp/awscliv2.zip -d /tmp
