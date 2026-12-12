@@ -2,7 +2,7 @@ FROM ubuntu:26.10
 LABEL org.opencontainers.image.authors="Kok How, Teh <funcoolgeeek@gmail.com>"
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt update -y --fix-missing
-RUN apt install -y software-properties-common apt-transport-https python3 curl sudo gnupg mysql-client postgresql-client dnsutils wget git unzip
+RUN apt install -y --no-install-recommends software-properties-common apt-transport-https python3 curl sudo gnupg mysql-client postgresql-client dnsutils wget git unzip
 RUN curl -sL -o /tmp/awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
 RUN unzip /tmp/awscliv2.zip -d /tmp
 RUN /tmp/aws/install
